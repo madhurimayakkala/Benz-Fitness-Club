@@ -1077,7 +1077,7 @@ footer {
   .hamburger { display: flex; }
   .hero-content { padding: 0 20px 0 44px; }
   .hero-stripe { left: 20px; }
-  .hero-headline { font-size: clamp(64px, 16vw, 80px); }
+  .hero-headline { font-size: clamp(52px, 16vw, 80px); }
   .hero-scroll { right: 24px; }
   .phil-inner { grid-template-columns: 1fr; padding: 0 24px; gap: 0; }
   .phil-right { display: none; }
@@ -1110,6 +1110,51 @@ footer {
   .phil-value { opacity: 1; transform: none; }
   .pillar { opacity: 1; transform: none; }
 }
+
+/* ─── PHOTOS ──────────────────────────────────────────── */
+.hero-photo { width:100%; height:100%; object-fit:cover; opacity:.55; }
+.hero-bg::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,rgba(1,15,30,.9),rgba(1,15,30,.35)),linear-gradient(0deg,#010F1E 2%,transparent 55%); }
+.card-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; transition:transform .6s ease; }
+.disc-card:hover .card-photo, .mc:hover .card-photo { transform:scale(1.05); }
+.disc-card::before, .mc::before { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(0deg,rgba(1,15,30,.96) 25%,rgba(1,15,30,.62) 60%,rgba(1,15,30,.3)); }
+.disc-card > :not(.card-photo), .mc > :not(.card-photo) { position:relative; z-index:2; }
+.mc > .mc-bg, .mc > .mc-geo { position:absolute; }
+.disc-mid { justify-content:flex-end !important; }
+.disc-desc, .mc-sub { color:var(--text-sub) !important; }
+.age-photo { display:block; width:calc(100% + 68px); margin:-52px -34px 28px; height:200px; object-fit:cover; }
+
+/* ─── MEMBERSHIP ──────────────────────────────────────── */
+.member { background:var(--deep); padding:var(--section-pad) 0; position:relative; }
+.plans { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.plan { border:1px solid var(--border); background:rgba(250,241,202,.025); padding:40px 32px; display:flex; flex-direction:column; align-items:flex-start; }
+.plan-range { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+.plan-name { font-family:'Bebas Neue',sans-serif; font-size:36px; letter-spacing:.04em; margin:6px 0 10px; }
+.plan-desc { font-size:14px; color:var(--text-sub); margin-bottom:22px; }
+.plan ul { list-style:none; margin-bottom:30px; width:100%; flex:1; }
+.plan li { font-size:13px; color:var(--text-sub); padding:11px 0; border-top:1px solid var(--border); }
+
+/* ─── ENQUIRY ─────────────────────────────────────────── */
+.enq { background:var(--deep); padding:36px; display:flex; flex-direction:column; }
+.enq h3 { font-family:'Bebas Neue',sans-serif; font-size:34px; letter-spacing:.04em; }
+.enq-note { font-size:13px; color:var(--text-sub); margin-bottom:12px; }
+.enq label { font-size:12px; color:var(--text-sub); margin:12px 0 6px; }
+.enq input, .enq select, .enq textarea { width:100%; font:inherit; font-size:16px; color:var(--cream); background:var(--mid); border:1px solid rgba(250,241,202,.18); padding:11px 12px; cursor:text; }
+.enq select, .enq button { cursor:pointer; }
+.enq .btn-dark { margin-top:20px; justify-content:center; background:var(--gold); color:var(--deep); border:0; font-family:inherit; }
+#enquire, #membership, #ages, #disciplines, #coaching { scroll-margin-top:70px; }
+.quick { display:none; }
+
+@media (max-width:1080px) { .ages-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:860px) { .plans { grid-template-columns:1fr; } .visit-inner { grid-template-columns:1fr !important; } }
+@media (max-width:768px) {
+  .quick { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; position:fixed; left:0; right:0; bottom:0; z-index:170; background:var(--border-hover); border-top:1px solid var(--border-hover); }
+  .quick a { background:var(--deep); color:var(--cream); text-align:center; text-decoration:none; font-size:14px; padding:14px 0 calc(14px + env(safe-area-inset-bottom)); }
+  .quick a:last-child { background:var(--gold); color:var(--deep); font-weight:500; }
+  .quick.off { display:none; }
+  .hero-scroll { display:none; }
+  .enq { padding:24px 20px; }
+}
+@media (max-width:480px) { .ages-grid { grid-template-columns:1fr; } .acad-mosaic { grid-template-rows:none !important; grid-auto-rows:220px; } }
 </style>
 </head>
 <body>
@@ -1127,9 +1172,10 @@ footer {
   <div class="nav-links" role="navigation" aria-label="Main">
     <a href="#disciplines">Training</a>
     <a href="#ages">Ages</a>
+    <a href="#membership">Membership</a>
     <a href="#coaching">Approach</a>
     <a href="#visit">Visit</a>
-    <a href="tel:8500313356" class="nav-cta magnetic" aria-label="Call us">Call Us</a>
+    <a href="#enquire" class="nav-cta magnetic">Enquire</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -1139,6 +1185,7 @@ footer {
 <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile">
   <a href="#disciplines" onclick="closeMobile()">Training</a>
   <a href="#ages" onclick="closeMobile()">Age Groups</a>
+  <a href="#membership" onclick="closeMobile()">Membership</a>
   <a href="#coaching" onclick="closeMobile()">Our Approach</a>
   <a href="#visit" onclick="closeMobile()">Visit Us</a>
   <a href="tel:8500313356" onclick="closeMobile()">+91 85003 13356</a>
@@ -1146,7 +1193,7 @@ footer {
 
 <!-- ═══ HERO ═══════════════════════════════════════════════ -->
 <section class="hero" id="home" aria-labelledby="hero-h">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"><img class="hero-photo" src="https://images.unsplash.com/photo-1634225251578-d5f6ffced78a?fm=jpg&q=70&auto=format&fit=crop&w=1800" alt="" decoding="async" onerror="this.remove()"></div>
   <div class="hero-rings" aria-hidden="true">
     <div class="g-ring g-r1"></div>
     <div class="g-ring g-r2"></div>
@@ -1170,8 +1217,8 @@ footer {
     <div class="hero-bottom">
       <p class="hero-desc">A multi-disciplinary fitness academy for all ages — from first movement classes to advanced athletic training.</p>
       <div class="hero-actions">
-        <a href="#visit" class="btn-gold magnetic">Explore the Academy</a>
-        <a href="#disciplines" class="btn-outline magnetic">Our Programs</a>
+        <a href="#enquire" class="btn-gold magnetic">Enquire Now</a>
+        <a href="#disciplines" class="btn-outline magnetic">See Programs</a>
       </div>
     </div>
   </div>
@@ -1273,12 +1320,13 @@ footer {
       <div class="s-label">Training Programs</div>
       <h2 class="s-title" id="disc-h">Six<br>Disciplines</h2>
     </div>
-    <p class="disc-head-note sr d2">Drag to explore. Every program is coached, structured, and open to all experience levels.</p>
+    <p class="disc-head-note sr d2">Swipe or drag to explore. Every program is coached, structured, and open to all experience levels.</p>
   </div>
 
   <div class="disc-scroll">
     <div class="disc-track" id="discTrack" role="list" aria-label="Training disciplines">
       <div class="disc-card" role="listitem">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1634225252941-66fd95aaa7c3?fm=jpg&q=70&auto=format&fit=crop&w=700" alt="Athlete holding a handstand" decoding="async" loading="lazy" onerror="this.remove()">
         <span class="disc-n">01 / 06</span>
         <div class="disc-mid">
           <div class="disc-tick"></div>
@@ -1292,6 +1340,7 @@ footer {
         </div>
       </div>
       <div class="disc-card" role="listitem">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1764622078396-ff68d3e1ed2f?fm=jpg&q=70&auto=format&fit=crop&w=700" alt="Gymnast performing a move" decoding="async" loading="lazy" onerror="this.remove()">
         <span class="disc-n">02 / 06</span>
         <div class="disc-mid">
           <div class="disc-tick"></div>
@@ -1305,6 +1354,7 @@ footer {
         </div>
       </div>
       <div class="disc-card" role="listitem">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1555597408-26bc8e548a46?fm=jpg&q=70&auto=format&fit=crop&w=700" alt="Students training in martial arts uniforms" decoding="async" loading="lazy" onerror="this.remove()">
         <span class="disc-n">03 / 06</span>
         <div class="disc-mid">
           <div class="disc-tick"></div>
@@ -1318,6 +1368,7 @@ footer {
         </div>
       </div>
       <div class="disc-card" role="listitem">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1660212074310-6d7ed176c746?fm=jpg&q=70&auto=format&fit=crop&w=700" alt="Boxer wearing a boxing glove" decoding="async" loading="lazy" onerror="this.remove()">
         <span class="disc-n">04 / 06</span>
         <div class="disc-mid">
           <div class="disc-tick"></div>
@@ -1331,6 +1382,7 @@ footer {
         </div>
       </div>
       <div class="disc-card" role="listitem">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?fm=jpg&q=70&auto=format&fit=crop&w=700" alt="Lifter preparing to lift a barbell" decoding="async" loading="lazy" onerror="this.remove()">
         <span class="disc-n">05 / 06</span>
         <div class="disc-mid">
           <div class="disc-tick"></div>
@@ -1344,6 +1396,7 @@ footer {
         </div>
       </div>
       <div class="disc-card" role="listitem">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1784819482808-79683fb356bf?fm=jpg&q=70&auto=format&fit=crop&w=700" alt="Woman training on gymnastic rings" decoding="async" loading="lazy" onerror="this.remove()">
         <span class="disc-n">06 / 06</span>
         <div class="disc-mid">
           <div class="disc-tick"></div>
@@ -1363,7 +1416,7 @@ footer {
     <div class="disc-prog-track" aria-hidden="true">
       <div class="disc-prog-fill" id="discProg"></div>
     </div>
-    <span class="disc-prog-label">Drag to explore</span>
+    <span class="disc-prog-label">Swipe or drag</span>
   </div>
 </section>
 
@@ -1378,27 +1431,32 @@ footer {
   <div class="acad-mosaic" aria-label="Academy training overview">
     <div class="mc tall acc sr">
       <div class="mc-geo" aria-hidden="true"></div>
+      <img class="card-photo" src="https://images.unsplash.com/photo-1742249715229-0ce01dd19358?fm=jpg&q=70&auto=format&fit=crop&w=900" alt="" decoding="async" loading="lazy" onerror="this.remove()">
       <div class="mc-bg" aria-hidden="true">01</div>
       <span class="mc-dis">Signature Program</span>
       <h3 class="mc-label">Gymnastics<br>& Rings</h3>
       <p class="mc-sub">The foundation of body control at Benz</p>
     </div>
     <div class="mc sr d1">
+      <img class="card-photo" src="https://images.unsplash.com/photo-1716307046875-4c4ba2f43cab?fm=jpg&q=70&auto=format&fit=crop&w=900" alt="" decoding="async" loading="lazy" onerror="this.remove()">
       <div class="mc-bg" aria-hidden="true">02</div>
       <span class="mc-dis">Combat</span>
       <h3 class="mc-label">Boxing Sessions</h3>
     </div>
     <div class="mc sr d2">
+      <img class="card-photo" src="https://images.unsplash.com/photo-1514050566906-8d077bae7046?fm=jpg&q=70&auto=format&fit=crop&w=900" alt="" decoding="async" loading="lazy" onerror="this.remove()">
       <div class="mc-bg" aria-hidden="true">03</div>
       <span class="mc-dis">Martial Arts</span>
       <h3 class="mc-label">Kung Fu<br>Training</h3>
     </div>
     <div class="mc sr d1">
+      <img class="card-photo" src="https://images.unsplash.com/photo-1704375058325-e51b6382a95d?fm=jpg&q=70&auto=format&fit=crop&w=900" alt="" decoding="async" loading="lazy" onerror="this.remove()">
       <div class="mc-bg" aria-hidden="true">04</div>
       <span class="mc-dis">Bodyweight</span>
       <h3 class="mc-label">Calisthenics</h3>
     </div>
     <div class="mc sr d2">
+      <img class="card-photo" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?fm=jpg&q=70&auto=format&fit=crop&w=900" alt="" decoding="async" loading="lazy" onerror="this.remove()">
       <div class="mc-bg" aria-hidden="true">05</div>
       <span class="mc-dis">Iron</span>
       <h3 class="mc-label">Strength<br>Coaching</h3>
@@ -1420,6 +1478,7 @@ footer {
 
     <div class="ages-grid">
       <div class="age-card sr d1">
+        <img class="age-photo" src="https://images.unsplash.com/photo-1555597673-b21d5c935865?fm=jpg&q=70&auto=format&fit=crop&w=600" alt="Child practising karate" decoding="async" loading="lazy" onerror="this.remove()">
         <div class="age-bar"></div>
         <span class="age-range" aria-label="5 to 12 years">5–12</span>
         <div class="age-group">Kids</div>
@@ -1427,6 +1486,7 @@ footer {
         <p class="age-desc">Coordination, body awareness, and a love for movement built through fun, structured training.</p>
       </div>
       <div class="age-card sr d2">
+        <img class="age-photo" src="https://images.unsplash.com/photo-1564415315949-7a0c4c73aab4?fm=jpg&q=70&auto=format&fit=crop&w=600" alt="Two students practising taekwondo" decoding="async" loading="lazy" onerror="this.remove()">
         <div class="age-bar"></div>
         <span class="age-range" aria-label="13 to 19 years">13–19</span>
         <div class="age-group">Teens</div>
@@ -1434,6 +1494,7 @@ footer {
         <p class="age-desc">Athletic development, discipline, and confidence during the most formative years.</p>
       </div>
       <div class="age-card sr d3">
+        <img class="age-photo" src="https://images.unsplash.com/photo-1761839258420-5c3e2f2e2a74?fm=jpg&q=70&auto=format&fit=crop&w=600" alt="Woman lifting weights" decoding="async" loading="lazy" onerror="this.remove()">
         <div class="age-bar"></div>
         <span class="age-range" aria-label="20 to 54 years">20–54</span>
         <div class="age-group">Adults</div>
@@ -1441,12 +1502,50 @@ footer {
         <p class="age-desc">Strength, fitness, and performance training adapted to your goals and schedule.</p>
       </div>
       <div class="age-card sr d4">
+        <img class="age-photo" src="https://images.unsplash.com/photo-1758798469179-dea5d63257ba?fm=jpg&q=70&auto=format&fit=crop&w=600" alt="Seniors exercising together outdoors" decoding="async" loading="lazy" onerror="this.remove()">
         <div class="age-bar"></div>
         <span class="age-range" aria-label="55 and above">55+</span>
         <div class="age-group">Seniors</div>
         <h3 class="age-name">Seniors</h3>
         <p class="age-desc">Mobility, balance, and health-focused training for active, independent living.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEMBERSHIP ══════════════════════════════════════════ -->
+<section class="member" id="membership" aria-labelledby="member-h">
+  <div class="s-divider" aria-hidden="true"></div>
+  <div class="ages-inner">
+    <div class="ages-hd">
+      <div>
+        <div class="s-label sr">Membership</div>
+        <h2 class="s-title sr d1" id="member-h">Find Your<br>Starting Point</h2>
+      </div>
+      <p class="ages-note sr d2">Pick the group that fits. Fees depend on your program, so send us a note and we'll share the details.</p>
+    </div>
+    <div class="plans">
+      <article class="plan sr d1">
+        <p class="plan-range">Ages 5–19</p>
+        <h3 class="plan-name">Kids &amp; Teens</h3>
+        <p class="plan-desc">Coordination, discipline and confidence through coached classes.</p>
+        <ul><li>Age-appropriate coaching</li><li>Skill-by-skill progression</li><li>Gymnastics, martial arts and more</li></ul>
+        <a href="#enquire" class="btn-outline" data-group="Kids &amp; Teens">Ask about fees</a>
+      </article>
+      <article class="plan sr d2">
+        <p class="plan-range">Ages 20–54</p>
+        <h3 class="plan-name">Adults</h3>
+        <p class="plan-desc">Strength, fitness and performance, shaped around your goal and schedule.</p>
+        <ul><li>Start at your current level</li><li>Six disciplines to choose from</li><li>Monday to Saturday, 6 AM to 8 PM</li></ul>
+        <a href="#enquire" class="btn-outline" data-group="Adults">Ask about fees</a>
+      </article>
+      <article class="plan sr d3">
+        <p class="plan-range">Ages 55+</p>
+        <h3 class="plan-name">Seniors</h3>
+        <p class="plan-desc">Mobility and balance work for active, independent living.</p>
+        <ul><li>Health-focused training</li><li>Coach-led sessions</li><li>Go at a comfortable pace</li></ul>
+        <a href="#enquire" class="btn-outline" data-group="Seniors">Ask about fees</a>
+      </article>
     </div>
   </div>
 </section>
@@ -1536,8 +1635,27 @@ footer {
       </div>
     </div>
 
+    <form class="enq" id="enquire">
+      <h3>Send an enquiry</h3>
+      <p class="enq-note">Opens WhatsApp with your message filled in. You press send.</p>
+      <label for="eName">Name</label>
+      <input id="eName" name="name" autocomplete="name" required>
+      <label for="eGroup">Who is it for?</label>
+      <select id="eGroup" name="group"><option>Kids &amp; Teens</option><option selected>Adults</option><option>Seniors</option></select>
+      <label for="eProg">Interested in</label>
+      <select id="eProg" name="program"><option>Not sure yet</option><option>Calisthenics</option><option>Artistic Gymnastics</option><option>Martial Arts</option><option>Boxing</option><option>Strength Training</option><option>Gymnastics Rings</option></select>
+      <label for="eMsg">Anything else? (optional)</label>
+      <textarea id="eMsg" name="message" rows="3"></textarea>
+      <button type="submit" class="btn-dark">Continue on WhatsApp</button>
+    </form>
   </div>
 </section>
+
+<div class="quick" id="quick">
+  <a href="tel:8500313356">Call</a>
+  <a href="https://wa.me/918500313356" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a href="#enquire">Enquire</a>
+</div>
 
 <!-- ═══ FOOTER ═══════════════════════════════════════════════ -->
 <footer role="contentinfo">
@@ -1575,7 +1693,7 @@ footer {
       </div>
     </div>
     <div class="ft-bottom">
-      <p>© 2025 <span>Benz Fitness Club</span> · Madinaguda, Hyderabad</p>
+      <p>© 2026 <span>Benz Fitness Club</span> · Madinaguda, Hyderabad</p>
       <p>Built for the community</p>
     </div>
   </div>
@@ -1680,11 +1798,11 @@ const dprog  = document.getElementById('discProg');
 let ddown = false, dstartX, dscrollL;
 
 dtrack.addEventListener('mousedown', e => {
-  ddown = true; dtrack.style.cursor = 'grabbing';
+  ddown = true; dtrack.style.cursor = 'grabbing'; dtrack.style.scrollSnapType = 'none';
   dstartX = e.pageX - dtrack.offsetLeft;
   dscrollL = dtrack.scrollLeft;
 });
-document.addEventListener('mouseup', () => { ddown = false; dtrack.style.cursor = 'grab'; });
+document.addEventListener('mouseup', () => { ddown = false; dtrack.style.cursor = 'grab'; dtrack.style.scrollSnapType = ''; });
 dtrack.addEventListener('mousemove', e => {
   if (!ddown) return;
   e.preventDefault();
@@ -1696,11 +1814,6 @@ function updProg() {
   const max = dtrack.scrollWidth - dtrack.clientWidth;
   dprog.style.width = (max > 0 ? (dtrack.scrollLeft / max) * 82 + 18 : 18) + '%';
 }
-
-/* Touch */
-let tx=0, tl=0;
-dtrack.addEventListener('touchstart', e => { tx=e.touches[0].clientX; tl=dtrack.scrollLeft; }, { passive: true });
-dtrack.addEventListener('touchmove',  e => { dtrack.scrollLeft = tl + (tx - e.touches[0].clientX); updProg(); }, { passive: true });
 
 /* ── Coaching pillars ────────────────────────────────────── */
 const pillarObs = new IntersectionObserver(entries => {
@@ -1739,6 +1852,23 @@ if (isFine) {
     btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
   });
 }
+
+/* ── Enquiry form → WhatsApp ─────────────────────────────── */
+document.querySelectorAll('[data-group]').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('eGroup').value = a.dataset.group;
+}));
+document.getElementById('enquire').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const lines = [`Hi, I'm ${d.get('name').trim()}. I'd like to know about Benz Fitness Club.`,
+    `For: ${d.get('group')}`, `Interested in: ${d.get('program')}`];
+  if (d.get('message').trim()) lines.push(d.get('message').trim());
+  window.open('https://wa.me/918500313356?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+});
+
+/* Hide the mobile action bar while the contact section is on screen */
+new IntersectionObserver(([e]) => document.getElementById('quick').classList.toggle('off', e.isIntersecting))
+  .observe(document.getElementById('visit'));
 </script>
 </body>
 </html>
